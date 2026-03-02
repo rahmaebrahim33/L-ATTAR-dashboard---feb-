@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>L'ATTAR — Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --cream: #F5EDD8;
+    --dark: #0D0B08;
+    --dark2: #17140E;
+    --dark3: #221E15;
+    --text-muted: #8A7A5A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-accent {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100%{opacity:.6} 50%{opacity:1} }
+
+  /* ── HEADER ── */
+  header {
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+
+  .logo-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,168,76,0.05);
+    flex-shrink: 0;
+  }
+
+  .logo-svg { width: 28px; height: 28px; }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-right { text-align: right; }
+
+  .report-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .date-range {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-top: 3px;
+  }
+
+  /* ── MAIN ── */
+  main { padding: 20px 16px 40px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+  }
+
+  /* ── KPI SCROLL STRIP ── */
+  .kpi-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kpi-scroll::-webkit-scrollbar { display: none; }
+
+  .kpi-card {
+    flex-shrink: 0;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-top: 1px solid rgba(201,168,76,0.35);
+    padding: 18px 20px;
+    min-width: 130px;
+    position: relative;
+    animation: fadeUp 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(201,168,76,0.15);
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ── TOP POST ── */
+  .top-post {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 20px;
+    position: relative;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s ease 0.2s forwards;
+    opacity: 0;
+  }
+  .top-post::before {
+    content: '★  TOP POST';
+    position: absolute;
+    top: -9px; left: 16px;
+    background: var(--dark);
+    padding: 0 10px;
+    font-size: 7px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+  }
+
+  .top-post-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1.75;
+    margin-bottom: 16px;
+    opacity: 0.9;
+  }
+
+  .tp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .tp-stat {
+    background: var(--dark3);
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .tp-stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+  }
+
+  .tp-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 5px;
+    display: block;
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease forwards;
+    opacity: 0;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.35), transparent);
+  }
+
+  /* ── BAR CHART ── */
+  .bar-item { margin-bottom: 14px; }
+
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: var(--cream);
+  }
+
+  .bar-label-name {
+    color: var(--text-muted);
+    max-width: 72%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+  }
+
+  .bar-track {
+    height: 2px;
+    background: rgba(201,168,76,0.07);
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    animation: barGrow 1s cubic-bezier(0.16,1,0.3,1) forwards;
+    transform-origin: left;
+    position: relative;
+  }
+  .bar-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -1px; bottom: -1px;
+    width: 3px;
+    background: var(--gold-light);
+    box-shadow: 0 0 6px var(--gold-light);
+  }
+  @keyframes barGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+  /* ── DONUT ── */
+  .donut-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 0;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .legend-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-val {
+    margin-left: auto;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+  }
+
+  .donut-legend { flex: 1; }
+
+  /* ── MINI GRID ── */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    margin-top: 4px;
+  }
+
+  .mini-stat {
+    background: var(--dark2);
+    padding: 18px 12px;
+    text-align: center;
+  }
+
+  .mini-stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .mini-stat-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 7px;
+  }
+
+  /* ── POSTS CARDS ── */
+  .post-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-left: 2px solid rgba(201,168,76,0.3);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .post-card.is-top {
+    border-left-color: var(--gold);
+    background: var(--dark3);
+  }
+
+  .post-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .post-date {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .post-views {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .post-views-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-align: right;
+    margin-top: 1px;
+  }
+
+  .post-caption-text {
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.6;
+    opacity: 0.75;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-mini-stats {
+    display: flex;
+    gap: 16px;
+  }
+
+  .post-mini-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .post-mini-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .post-mini-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ── ENG RATE ── */
+  .eng-rate-center {
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 20px 16px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    text-align: center;
+  }
+
+  .footer-text {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .gold-ornament {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    margin: 8px 0;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(12px); }
+  }
+
+  /* Stagger delays */
+  .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.2s; }
+  .kpi-card:nth-child(5) { animation-delay: 0.25s; }
+
+  .panel:nth-of-type(1) { animation-delay: 0.3s; }
+  .panel:nth-of-type(2) { animation-delay: 0.35s; }
+  .panel:nth-of-type(3) { animation-delay: 0.4s; }
+  .panel:nth-of-type(4) { animation-delay: 0.45s; }
+  .panel:nth-of-type(5) { animation-delay: 0.5s; }
+  .panel:nth-of-type(6) { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<div class="top-accent"></div>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-circle">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" stroke="#C9A84C" stroke-width="2.5"/>
+        <circle cx="50" cy="18" r="3" fill="#C9A84C"/>
+        <path d="M50 28 C50 28 38 38 38 52 C38 60 44 66 50 68 C56 66 62 60 62 52 C62 38 50 28 50 28Z" stroke="#C9A84C" stroke-width="2" fill="none"/>
+        <path d="M50 68 C50 68 32 60 28 46 C26 38 30 30 36 26 C38 36 44 46 50 52" stroke="#C9A84C" stroke-width="2" fill="none"/>
+        <path d="M50 68 C50 68 68 60 72 46 C74 38 70 30 64 26 C62 36 56 46 50 52" stroke="#C9A84C" stroke-width="2" fill="none"/>
+        <path d="M38 52 C34 56 30 62 32 70 C36 76 44 78 50 78 C56 78 64 76 68 70 C70 62 66 56 62 52" stroke="#C9A84C" stroke-width="2" fill="none"/>
+        <path d="M44 70 C46 74 50 78 50 78" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        <path d="M56 70 C54 74 50 78 50 78" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">L'ATTAR</div>
+      <div class="brand-sub">Bar à Parfums</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="report-title">Analytics</div>
+    <div class="date-range">9 Feb – 28 Feb 2026</div>
+    <div class="date-range" style="margin-top:2px;">16 Posts</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- KPI Scroll Strip -->
+  <div class="section-title" style="margin-top:8px;">Overview</div>
+  <div class="kpi-scroll">
+    <div class="kpi-card">
+      <div class="kpi-label">Impressions</div>
+      <div class="kpi-value">9,458</div>
+      <div class="kpi-sub">Total views</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Reach</div>
+      <div class="kpi-value">14,177</div>
+      <div class="kpi-sub">Unique accounts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Likes</div>
+      <div class="kpi-value">215</div>
+      <div class="kpi-sub">Total</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Follows</div>
+      <div class="kpi-value">15</div>
+      <div class="kpi-sub">New followers</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Shares</div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-sub">Amplified</div>
+    </div>
+  </div>
+
+  <!-- Top Post -->
+  <div class="section-title">Top Post</div>
+  <div class="top-post">
+    <div class="top-post-quote">"Ancient Heritage. Modern Sophistication. As the Ramadan moon rises, Alexandria II by Xerjoff reveals its soul…"</div>
+    <div class="tp-stats">
+      <div class="tp-stat">
+        <span class="tp-stat-val">2,047</span>
+        <span class="tp-stat-label">Views</span>
+      </div>
+      <div class="tp-stat">
+        <span class="tp-stat-val">7,540</span>
+        <span class="tp-stat-label">Reach</span>
+      </div>
+      <div class="tp-stat">
+        <span class="tp-stat-val">34</span>
+        <span class="tp-stat-label">Likes</span>
+      </div>
+      <div class="tp-stat">
+        <span class="tp-stat-val">9</span>
+        <span class="tp-stat-label">Follows</span>
+      </div>
+      <div class="tp-stat">
+        <span class="tp-stat-val">2</span>
+        <span class="tp-stat-label">Saves</span>
+      </div>
+      <div class="tp-stat">
+        <span class="tp-stat-val">22 Feb</span>
+        <span class="tp-stat-label">Date</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impressions Bar Chart -->
+  <div class="section-title">Impressions by Post</div>
+  <div class="panel">
+    <div id="bar-chart"></div>
+  </div>
+
+  <!-- Reach Bar Chart -->
+  <div class="section-title">Reach by Post</div>
+  <div class="panel">
+    <div id="reach-chart"></div>
+  </div>
+
+  <!-- Engagement Mix + Averages row -->
+  <div class="section-title">Engagement Mix</div>
+  <div class="panel">
+    <div class="donut-row">
+      <svg width="100" height="100" viewBox="0 0 110 110" style="flex-shrink:0">
+        <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="16"/>
+        <circle cx="55" cy="55" r="40" fill="none" stroke="url(#gm1)" stroke-width="16"
+          stroke-dasharray="216 35" stroke-dashoffset="0" transform="rotate(-90 55 55)"
+          stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="40" fill="none" stroke="#4A3A1A" stroke-width="16"
+          stroke-dasharray="19 232" stroke-dashoffset="-216" transform="rotate(-90 55 55)"
+          stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="16"
+          stroke-dasharray="8 243" stroke-dashoffset="-235" transform="rotate(-90 55 55)"
+          stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="gm1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8B6914"/>
+            <stop offset="100%" stop-color="#E8C97A"/>
+          </linearGradient>
+        </defs>
+        <text x="55" y="51" text-anchor="middle" fill="#E8C97A" font-family="Cormorant Garamond" font-size="18" font-weight="300">249</text>
+        <text x="55" y="63" text-anchor="middle" fill="#8A7A5A" font-family="Montserrat" font-size="5.5" letter-spacing="1">TOTAL</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:linear-gradient(135deg,#8B6914,#E8C97A)"></div>
+          Likes <span class="legend-val">215</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#4A3A1A"></div>
+          Saves <span class="legend-val">3</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(201,168,76,0.25)"></div>
+          Comments <span class="legend-val">2</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(201,168,76,0.08)"></div>
+          Shares <span class="legend-val">4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Averages -->
+  <div class="section-title">Averages per Post</div>
+  <div class="panel" style="padding:16px;">
+    <div class="mini-grid">
+      <div class="mini-stat">
+        <div class="mini-stat-val">591</div>
+        <div class="mini-stat-label">Impressions</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val">886</div>
+        <div class="mini-stat-label">Reach</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val">13.4</div>
+        <div class="mini-stat-label">Likes</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-val">1.52%</div>
+        <div class="mini-stat-label" style="color:var(--gold)">Eng. Rate ↑</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:11px; color:var(--text-muted); letter-spacing:0.1em;">
+      Industry avg: 0.5–1% &nbsp;·&nbsp; <span style="color:var(--gold);">L'ATTAR: Above Benchmark</span>
+    </div>
+  </div>
+
+  <!-- Post Cards -->
+  <div class="section-title">All Posts</div>
+  <div id="posts-list"></div>
+
+</main>
+
+<footer>
+  <div class="gold-ornament">✦ ✦ ✦</div>
+  <div class="footer-text">L'ATTAR · @lattarparfumsuae</div>
+  <div class="footer-text" style="margin-top:4px;">Instagram Analytics · March 2026</div>
+</footer>
+
+<script>
+const posts = [
+  { date: '22 Feb', caption: 'Ancient Heritage. Modern Sophistication. As the Ramadan moon rises, Alexandria II by Xerjoff reveals its soul — a majestic blend of rare Oud and Bulgarian Rose.', views: 2047, reach: 7540, likes: 34, shares: 0, follows: 9, saves: 2 },
+  { date: '09 Feb', caption: 'Memories that never fade. From the magnetic charm of Ruby to the poetic depth of Maraschino, choose a gift that speaks your soul.', views: 3951, reach: 2917, likes: 26, shares: 0, follows: 6, saves: 0 },
+  { date: '09 Feb', caption: 'Love at first scent. Like a warm embrace on a cold night, Italica whispers stories of devotion.', views: 1019, reach: 789, likes: 16, shares: 0, follows: 0, saves: 0 },
+  { date: '19 Feb', caption: 'Rare Notes. Sacred Moments. Narjesi is a sensory journey where heritage notes meet the spirituality of the season.', views: 556, reach: 1061, likes: 15, shares: 0, follows: 0, saves: 0 },
+  { date: '12 Feb', caption: 'Passion, captured in a scarlet gem. Ruby by Kajal unfolds like a bold romance on a cold winter night.', views: 322, reach: 540, likes: 10, shares: 0, follows: 0, saves: 0 },
+  { date: '09 Feb', caption: 'Red. The color of every heartbeat. Three iconic scents, three different ways to say "I love you."', views: 331, reach: 221, likes: 9, shares: 0, follows: 0, saves: 0 },
+  { date: '14 Feb', caption: 'Let the scent tell your story. Ibiza by Mizensir is a poetic masterpiece of sun-drenched notes.', views: 307, reach: 305, likes: 13, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: 'The scent of a leader who speaks in whispers. Roja Aoud Extraordinaire defines quiet power.', views: 297, reach: 391, likes: 13, shares: 0, follows: 0, saves: 1 },
+  { date: '25 Feb', caption: 'The Silence of Authority. Zafar, the liquid opulence of Amber Aoud, and Perfect Oud.', views: 268, reach: 83, likes: 14, shares: 4, follows: 0, saves: 0 },
+  { date: '11 Feb', caption: 'A Pinky Promise sealed with a scent. Flamenco blends delicate floral notes with lingering passion.', views: 137, reach: 64, likes: 13, shares: 0, follows: 0, saves: 0 },
+  { date: '28 Feb', caption: 'More than gold. It\'s an aura. Experience DAHAB by KAJAL at L\'ATTAR.', views: 126, reach: 63, likes: 6, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: '[Image post — no caption]', views: 118, reach: 54, likes: 12, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: 'Where heritage meets the art of fine perfumery. We don\'t just curate scents; we craft experiences.', views: 117, reach: 44, likes: 11, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: 'A month of serenity, a legacy of scent. L\'ATTAR wishes you a blessed Ramadan.', views: 111, reach: 46, likes: 8, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: 'True love has a scent, and it\'s nothing less than gold. A Golden Standard of Love.', views: 80, reach: 31, likes: 8, shares: 0, follows: 0, saves: 0 },
+  { date: '17 Feb', caption: '[Image post — no caption]', views: 68, reach: 29, likes: 8, shares: 0, follows: 0, saves: 0 },
+];
+
+// Top posts (by views)
+const topViews = [2047, 3951];
+
+// Post cards
+const list = document.getElementById('posts-list');
+posts.forEach((p, i) => {
+  const isTop = topViews.includes(p.views);
+  const div = document.createElement('div');
+  div.className = 'post-card' + (isTop ? ' is-top' : '');
+  div.style.animationDelay = (0.55 + i * 0.04) + 's';
+  div.style.animation = 'fadeUp 0.4s ease forwards';
+  div.style.opacity = '0';
+  const stats = [
+    {val: p.views.toLocaleString(), label:'Views'},
+    {val: p.reach.toLocaleString(), label:'Reach'},
+    {val: p.likes, label:'Likes'},
+  ];
+  if (p.follows) stats.push({val: p.follows, label:'Follows'});
+  if (p.saves) stats.push({val: p.saves, label:'Saves'});
+  if (p.shares) stats.push({val: p.shares, label:'Shares'});
+
+  div.innerHTML = `
+    <div class="post-card-header">
+      <div>
+        <div class="post-date">${p.date}</div>
+        ${isTop ? '<div style="font-size:9px;color:var(--gold);letter-spacing:0.2em;margin-top:3px;">★ TOP POST</div>' : ''}
+      </div>
+      <div>
+        <div class="post-views">${p.views.toLocaleString()}</div>
+        <div class="post-views-label">impressions</div>
+      </div>
+    </div>
+    <div class="post-caption-text">${p.caption}</div>
+    <div class="post-mini-stats">
+      ${stats.map(s => `<div class="post-mini-stat"><div class="post-mini-val">${s.val}</div><div class="post-mini-label">${s.label}</div></div>`).join('')}
+    </div>
+  `;
+  list.appendChild(div);
+});
+
+// Bar charts
+function renderBars(containerId, data, maxVal) {
+  const container = document.getElementById(containerId);
+  const sorted = [...data].sort((a,b) => b.value - a.value).slice(0, 8);
+  sorted.forEach((item, i) => {
+    const pct = (item.value / maxVal * 100).toFixed(1);
+    const div = document.createElement('div');
+    div.className = 'bar-item';
+    div.innerHTML = `
+      <div class="bar-label">
+        <span class="bar-label-name">${item.label}</span>
+        <span style="color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:16px;">${item.value.toLocaleString()}</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;animation-delay:${i*0.07}s;"></div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+const viewsData = posts.map(p => ({ label: p.caption.substring(0,28)+'…', value: p.views }));
+const reachData = posts.map(p => ({ label: p.caption.substring(0,28)+'…', value: p.reach }));
+renderBars('bar-chart', viewsData, Math.max(...posts.map(p=>p.views)));
+renderBars('reach-chart', reachData, Math.max(...posts.map(p=>p.reach)));
+</script>
+</body>
+</html>
+
+
+
